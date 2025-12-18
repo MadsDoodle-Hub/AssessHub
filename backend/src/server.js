@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { ENV } from "./lib/env.js";
+import { connectDB } from "./lib/db.js";
 
 const app = express();
 
@@ -27,6 +28,16 @@ app.get("/books", (req, res) => {
 
 /* ------------------ START SERVER ------------------ */
 const PORT = ENV.PORT || 3000;
-app.listen(PORT, () => {
-  console.log("server is running on port:", PORT);
-});
+
+
+const startSever = async ()=>{
+    try{
+        await connectDB();
+        app.listen(PORT, ()=> console.log("Server is up and running on port:", PORT));
+
+    } catch(error){
+        console.error("error starting the server", erorr);
+    }
+};
+
+startSever();
