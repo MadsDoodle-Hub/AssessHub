@@ -1,28 +1,32 @@
 import express from "express";
-import {ENV} from "./lib/env.js"
-import path from "path"
+import cors from "cors";
+import { ENV } from "./lib/env.js";
 
-const app =express();
+const app = express();
 
-const __dirname= path.resolve()
+/* ------------------ CORS (ADD THIS) ------------------ */
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://your-frontend.vercel.app"
+  ],
+  credentials: true
+}));
 
+/* ------------------ MIDDLEWARES ------------------ */
+app.use(express.json());
 
-app.get("/health", (req,res)=>{
-    res.status(200).json({msg:"api is up and runnning ", });
-
+/* ------------------ ROUTES ------------------ */
+app.get("/health", (req, res) => {
+  res.status(200).json({ msg: "api is up and running" });
 });
 
-app.get("/books", (req,res)=> {
-    res.status(200).json({msg:"this is the book endpoint"});
+app.get("/books", (req, res) => {
+  res.status(200).json({ msg: "this is the book endpoint" });
 });
 
-//make app ready for deployment
-if (ENV.NODE_ENV ==="production"){
-    app.use(express.static(path.join(__dirname,"../frontend/dist")))
-
-    app.get("/{*any}",(req,res)=>{
-        res.sendFile(path.join(__dirname, "../frontend","dist","index.html"));
-    });
-}
-
-app.listen(ENV.PORT, ()=> console.log("server is running on port:", ENV.PORT));
+/* ------------------ START SERVER ------------------ */
+const PORT = ENV.PORT || 3000;
+app.listen(PORT, () => {
+  console.log("server is running on port:", PORT);
+});
