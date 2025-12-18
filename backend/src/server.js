@@ -2,17 +2,21 @@ import express from "express";
 import cors from "cors";
 import { ENV } from "./lib/env.js";
 import { connectDB } from "./lib/db.js";
+import {serve} from "inngest/express";
 
 const app = express();
 
 /* ------------------ CORS (ADD THIS) ------------------ */
+app.use(express.json())
 app.use(cors({
   origin: [
     "http://localhost:5173",
     "https://assess-hub.vercel.app/"
   ],
-  credentials: true
+  credentials: true //server allows the browser to include cookes on request
 }));
+
+app.use("/api/inngest",serve({client:inngest, functions})); 
 
 /* ------------------ MIDDLEWARES ------------------ */
 app.use(express.json());
