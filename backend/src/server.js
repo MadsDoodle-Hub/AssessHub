@@ -4,6 +4,8 @@ import { ENV } from "./lib/env.js";
 import { connectDB } from "./lib/db.js";
 import {serve} from "inngest/express";
 import {inngest,functions} from "./lib/inngest.js";
+import {clerkMiddleware} from '@clerk/express';
+import { protectRoute } from "./middleware/protectRoute.js";
 
 const app = express();
 
@@ -17,6 +19,8 @@ app.use(cors({
   credentials: true //server allows the browser to include cookes on request
 }));
 
+app.use(clerkMiddleware()); //this add auth field to reuqest object: req.auth()
+
 app.use("/api/inngest",serve({client:inngest, functions})); 
 
 /* ------------------ MIDDLEWARES ------------------ */
@@ -27,9 +31,6 @@ app.get("/health", (req, res) => {
   res.status(200).json({ msg: "api is up and running" });
 });
 
-app.get("/books", (req, res) => {
-  res.status(200).json({ msg: "this is the book endpoint" });
-});
 
 /* ------------------ START SERVER ------------------ */
 const PORT = ENV.PORT || 3000;
