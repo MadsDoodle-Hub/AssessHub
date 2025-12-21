@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/MadsDoodle/AssessHub/issues"
   },
-  "homepage": "https://github.com/MadsDoodle/AssessHub#readme"
+  "homepage": "https://github.com/MadsDoodle/AssessHub#readme",
+  "devDependencies": {
+    "daisyui": "^5.3.10"
+  }
 }
