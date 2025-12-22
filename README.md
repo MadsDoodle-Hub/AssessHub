@@ -8,7 +8,7 @@ AssessHub is an online assessment and interview portal that combines:
   - JavaScript
   - Python
   - Java
-- Backend deployed on render and frontend on vercel
+- Backend deployed on render(https://assesshub.onrender.com/health) and frontend on vercel(https://assess-hub.vercel.app/)
 
 The project is split into a **React (Vite) frontend** and an **Express + MongoDB backend**, with authentication powered by **Clerk** and realtime communication powered by **Stream (Video + Chat)**.
 
