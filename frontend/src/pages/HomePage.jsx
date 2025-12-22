@@ -94,7 +94,7 @@ function HomePage() {
 
             <h1 className="text-5xl lg:text-7xl font-black leading-tight">
               <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-                Code Together,
+                Assess with Confidence,
               </span>
               <br />
               <span className="text-base-content inline-flex items-baseline text-3xl lg:text-5xl font-medium">
