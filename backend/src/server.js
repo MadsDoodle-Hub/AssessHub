@@ -14,10 +14,14 @@ const app = express();
 
 /* ------------------ CORS (ADD THIS) ------------------ */
 app.use(express.json())
+const clientUrl = ENV.CLIENT_URL
+  ? (ENV.CLIENT_URL.endsWith("/") ? ENV.CLIENT_URL.slice(0, -1) : ENV.CLIENT_URL)
+  : undefined;
+
 app.use(cors({
   origin: [
     "http://localhost:5173",
-    "https://assess-hub.vercel.app/"
+    clientUrl,
   ],
   credentials: true //server allows the browser to include cookes on request
 }));
