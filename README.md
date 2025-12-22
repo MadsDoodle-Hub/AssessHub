@@ -13,6 +13,21 @@ AssessHub is an online assessment and interview portal that combines:
 The project is split into a **React (Vite) frontend** and an **Express + MongoDB backend**, with authentication powered by **Clerk** and realtime communication powered by **Stream (Video + Chat)**.
 
 ---
+## Preview (video is in development)
+
+- Landing Page
+![Landing Page](assets/land.png)
+
+- Dashboard
+![Dashboard](assets/dash.png)
+
+- Interview Panel
+![Interview Panel](assets/interview.png)
+
+- Problem
+![Problem](assets/problem.png)
+
+---
 
 ## Key Features
 
@@ -299,7 +314,16 @@ To fully enable this in production, you’ll need to configure:
 - Protected APIs rely on Clerk session authentication.
 
 ---
+## Note
+The backend is deployed on render and frontend on vercel. And due to being on free tier render backend is not available 24/7. I have used cronjobs but it is not a good solution. I will be updating the backend to be deployed on railway. The frontend will stay live 24/7.. feel free to review the design and let me know if you have any suggestions.
+
+---
 
 ## License
 
-ISC (as per `package.json`).
+MIT
+
+---
+
+## Developed By
+Madhav Sukla Baidya
