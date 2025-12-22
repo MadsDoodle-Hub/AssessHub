@@ -18,13 +18,25 @@ const clientUrl = ENV.CLIENT_URL
   ? (ENV.CLIENT_URL.endsWith("/") ? ENV.CLIENT_URL.slice(0, -1) : ENV.CLIENT_URL)
   : undefined;
 
-app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    clientUrl,
-  ],
-  credentials: true //server allows the browser to include cookes on request
-}));
+const allowedOrigins = [
+  "http://localhost:5173",
+  clientUrl,
+].filter(Boolean);
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    // allow non-browser clients (no Origin header)
+    if (!origin) return callback(null, true);
+
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+
+    return callback(new Error(`CORS blocked for origin: ${origin}`));
+  },
+  credentials: true,
+};
+
+app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
 
 app.use(clerkMiddleware()); //this add auth field to reuqest object: req.auth()
 
