@@ -1,3 +1,4 @@
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import {
   ArrowRightIcon,
@@ -11,6 +12,44 @@ import {
 import { SignInButton } from "@clerk/clerk-react";
 
 function HomePage() {
+  const typingPhrases = useMemo(
+    () => ["Interview Smarter", "Assess Faster", "Hire Better"],
+    []
+  );
+
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [typedText, setTypedText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentPhrase = typingPhrases[phraseIndex] || "";
+    const isCurrentlyFullyTyped = !isDeleting && typedText === currentPhrase;
+    const isCurrentlyFullyDeleted = isDeleting && typedText.length === 0;
+
+    const nextText = isDeleting
+      ? currentPhrase.slice(0, Math.max(typedText.length - 1, 0))
+      : currentPhrase.slice(0, typedText.length + 1);
+
+    const delay = isCurrentlyFullyTyped ? 700 : isCurrentlyFullyDeleted ? 250 : isDeleting ? 35 : 55;
+
+    const timeoutId = setTimeout(() => {
+      if (isCurrentlyFullyTyped) {
+        setIsDeleting(true);
+        return;
+      }
+
+      if (isCurrentlyFullyDeleted) {
+        setIsDeleting(false);
+        setPhraseIndex((prev) => (prev + 1) % typingPhrases.length);
+        return;
+      }
+
+      setTypedText(nextText);
+    }, delay);
+
+    return () => clearTimeout(timeoutId);
+  }, [isDeleting, phraseIndex, typedText, typingPhrases]);
+
   return (
     <div className="bg-gradient-to-br from-base-100 via-base-200 to-base-300">
       {/* NAVBAR */}
@@ -58,7 +97,11 @@ function HomePage() {
                 Code Together,
               </span>
               <br />
-              <span className="text-base-content">Learn Together</span>
+              <span className="text-base-content inline-flex items-baseline text-3xl lg:text-5xl font-medium">
+                <span className="inline-block font-sans font-semibold whitespace-nowrap min-w-[18ch] text-left">
+                  {typedText}
+                </span>
+              </span>
             </h1>
 
             <p className="text-xl text-base-content/70 leading-relaxed max-w-xl">
@@ -176,6 +219,110 @@ function HomePage() {
           </div>
         </div>
       </div>
+
+       <div className="max-w-7xl mx-auto px-4 py-20">
+         <div className="text-center mb-12">
+           <h2 className="text-4xl font-bold mb-4">
+             Simple, <span className="text-primary font-mono">subtle</span> pricing
+           </h2>
+           <p className="text-lg text-base-content/70 max-w-2xl mx-auto">
+             Start free, then scale up when you need more sessions and team collaboration.
+           </p>
+         </div>
+
+         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+           <div className="card bg-base-100 shadow-xl border border-base-300/60">
+             <div className="card-body">
+               <h3 className="card-title">Starter</h3>
+               <p className="text-base-content/70">For solo practice and quick assessments.</p>
+               <div className="mt-4">
+                 <div className="text-4xl font-black">
+                   $0 <span className="text-base font-semibold text-base-content/60">/ mo</span>
+                 </div>
+               </div>
+               <ul className="mt-5 space-y-2 text-base-content/80">
+                 <li>Practice problems (JS/Python/Java)</li>
+                 <li>Run code with output</li>
+                 <li>Basic session access</li>
+               </ul>
+               <div className="card-actions mt-6">
+                 <SignInButton mode="modal">
+                   <button className="btn btn-outline w-full">Get Started</button>
+                 </SignInButton>
+               </div>
+             </div>
+           </div>
+
+           <div className="card bg-base-100 shadow-xl border border-primary/30">
+             <div className="card-body">
+               <div className="flex items-center justify-between gap-3">
+                 <h3 className="card-title">Pro</h3>
+                 <div className="badge badge-primary badge-outline">Popular</div>
+               </div>
+               <p className="text-base-content/70">For interviewers running sessions every week.</p>
+               <div className="mt-4">
+                 <div className="text-4xl font-black">
+                   $19 <span className="text-base font-semibold text-base-content/60">/ mo</span>
+                 </div>
+               </div>
+               <ul className="mt-5 space-y-2 text-base-content/80">
+                 <li>Unlimited practice problems</li>
+                 <li>HD video + realtime chat</li>
+                 <li>Session history</li>
+               </ul>
+               <div className="card-actions mt-6">
+                 <SignInButton mode="modal">
+                   <button className="btn btn-primary w-full">Start Pro</button>
+                 </SignInButton>
+               </div>
+             </div>
+           </div>
+
+           <div className="card bg-base-100 shadow-xl border border-base-300/60">
+             <div className="card-body">
+               <h3 className="card-title">Team</h3>
+               <p className="text-base-content/70">For companies hiring at scale.</p>
+               <div className="mt-4">
+                 <div className="text-4xl font-black">
+                   $49 <span className="text-base font-semibold text-base-content/60">/ mo</span>
+                 </div>
+               </div>
+               <ul className="mt-5 space-y-2 text-base-content/80">
+                 <li>Team workspaces</li>
+                 <li>Role-based access</li>
+                 <li>Priority support</li>
+               </ul>
+               <div className="card-actions mt-6">
+                 <button className="btn btn-outline w-full" type="button">Contact</button>
+               </div>
+             </div>
+           </div>
+         </div>
+ 
+         <div className="mt-8 text-center text-sm text-base-content/60">
+           Pricing is a UI mock and can be wired to billing later.
+         </div>
+       </div>
+
+       <footer className="border-t border-base-300/60 bg-base-100/60 backdrop-blur-md">
+         <div className="max-w-7xl mx-auto px-4 py-10">
+           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+             <div className="flex items-center gap-3">
+               <div className="size-10 rounded-xl bg-gradient-to-br from-primary via-secondary to-accent flex items-center justify-center shadow-lg">
+                 <SparklesIcon className="size-6 text-white" />
+               </div>
+               <div className="flex flex-col">
+                 <span className="font-black text-lg">AssessHub</span>
+                 <span className="text-xs text-base-content/60">Online assessment & interview platform</span>
+               </div>
+             </div>
+ 
+             <div className="text-sm text-base-content/60">
+               Built by <span className="font-semibold text-base-content">Madhav S Baidya</span>
+             </div>
+           </div>
+         </div>
+       </footer>
     </div>
   );
 }
