@@ -20,6 +20,7 @@ const clientUrl = ENV.CLIENT_URL
 
 const allowedOrigins = [
   "http://localhost:5173",
+  "https://assess-hub.vercel.app",
   clientUrl,
 ].filter(Boolean);
 
