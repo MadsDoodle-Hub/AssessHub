@@ -1,4 +1,4 @@
-# AssessHub (Talent IQ) — Online Assessment + Interview Platform
+# AssessHub — Online Assessment + Interview Platform
 
 AssessHub is an online assessment and interview portal that combines:
 
@@ -8,6 +8,7 @@ AssessHub is an online assessment and interview portal that combines:
   - JavaScript
   - Python
   - Java
+- Backend deployed on render and frontend on vercel
 
 The project is split into a **React (Vite) frontend** and an **Express + MongoDB backend**, with authentication powered by **Clerk** and realtime communication powered by **Stream (Video + Chat)**.
 
